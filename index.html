@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D  Printer Shop </title>
+  <style>
+    /* Reset & Fonts */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body {
+      background: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #4f46e5, #9333ea);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.1rem;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .btn-donate {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 24px;
+      background: #ff9800;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .btn-donate:hover {
+      background: #e68900;
+    }
+
+    /* Sections */
+    section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2rem;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      margin: 20px 0;
+      border-radius: 16px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #333;
+      color: white;
+      margin-top: 40px;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+    }
+
+    /* Dark Mode */
+    body.dark {
+      background: #121212;
+      color: #e4e4e4;
+    }
+
+    body.dark header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+    }
+
+    body.dark nav a {
+      color: #ddd;
+    }
+
+    body.dark .card {
+      background: #1e1e1e;
+      box-shadow: 0 6px 14px rgba(255,255,255,0.05);
+    }
+
+    body.dark footer {
+      background: #0f172a;
+    }
+
+    /* Floating Theme Toggle */
+    .toggle-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 12px 16px;
+      border-radius: 50%;
+      border: none;
+      background: #4f46e5;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .toggle-btn:hover {
+      background: #4338ca;
+    }
+
+    input, textarea, button[type="submit"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    button[type="submit"] {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button[type="submit"]:hover {
+      background: #4338ca;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Welcome to 3D  Printer Shop</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="https://www.paypal.com/donate" target="_blank" class="btn-donate">💖 Donate</a>
+  </header>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+      <p>Hello</p>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2>My Services</h2>
+    <div class="services-grid">
+      <div class="card">💻 <strong>Web Design</strong><br>Beautiful and responsive websites.</div>
+      <div class="card">🖨 <strong>3D Printer </strong><br>3D Printer</div>
+      <div class="card">🎨 <strong>Graphic Design</strong><br>Logos, posters, and branding.</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <div class="card">
+      <form onsubmit="sendMessage(event)">
+        <label>Name:</label>
+        <input type="text" id="name" required>
+        <label>Message:</label>
+        <textarea id="message" rows="5" required></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 3D  Printer Shop| All Rights Reserved</p>
+  </footer>
+
+  <!-- Floating Toggle Button -->
+  <button class="toggle-btn" onclick="toggleMode()">🌙</button>
+
+  <script>
+    function sendMessage(event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value;
+      const message = document.getElementById("message").value;
+      alert("Thank you " + name + "! Your message has been received:\n\n" + message);
+    }
+
+    function toggleMode() {
+      document.body.classList.toggle("dark");
+      const btn = document.querySelector(".toggle-btn");
+      btn.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+      localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+    }
+
+    // Load saved theme
+    window.onload = () => {
+      if(localStorage.getItem("theme") === "dark"){
+        document.body.classList.add("dark");
+        document.querySelector(".toggle-btn").textContent = "☀️";
+      }
+    }
+  </script>
+
+</body>
+</html>
